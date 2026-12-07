@@ -30,6 +30,23 @@ module.exports = {
         'port': 8080,
         'historyApiFallback': true,
         'hot': true,
+        'setupMiddlewares': (middlewares) => {
+            const crossOriginCheck = middlewares.find(middleware => middleware.name === 'cross-origin-header-check');
+
+            if (crossOriginCheck) {
+                const checkRequest = crossOriginCheck.middleware;
+                crossOriginCheck.middleware = (req, res, next) => {
+                    if (req.path === '/chayns.js' && ['GET', 'HEAD'].includes(req.method)) {
+                        next();
+                        return;
+                    }
+
+                    checkRequest(req, res, next);
+                };
+            }
+
+            return middlewares;
+        },
         'server': {
             'type': serverType,
             'options': {
