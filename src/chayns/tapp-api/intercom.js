@@ -8,6 +8,7 @@ export function sendMessageToUser(userId, object) {
         'call': {
             'action': 325,
             'value': {
+                'type': 'user',
                 'receiverPersonId': userId,
                 'message': object
             }
@@ -24,6 +25,7 @@ export function sendMessageToPage(object) {
         'call': {
             'action': 325,
             'value': {
+                'type': 'page',
                 'message': object
             }
         }
@@ -38,6 +40,7 @@ export function sendMessageToGroup(groupId, object) {
         'call': {
             'action': 325,
             'value': {
+                'type': 'group',
                 'groupId': groupId,
                 'message': object
             }
