@@ -1,12 +1,21 @@
 import { getCallbackName } from '../callback';
 import { chaynsCall } from '../chaynsCall';
+import { getUser } from './getUser';
 
 let id = 0;
 
-export function sendMessageToUser(userId, object) {
+export async function sendMessageToUser(userId, object) {
     const callbackName = 'sendMessageToUser' + (++id);
     if (!object.text) {
         return Promise.reject('no text specified');
+    }
+    if (typeof userId === 'number') {
+        console.warn('[chayns-js] sendMessageToUser: receiverPersonId received a userId. This will be deprecated in the future. Use personId instead.');
+        const user = await getUser({ userId });
+        if (!user) {
+            return Promise.reject(new Error('send message requires a valid receiver person id'));
+        }
+        userId = user.PersonID;
     }
     return chaynsCall({
         'call': {
